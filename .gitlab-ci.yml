@@ -1,0 +1,13 @@
+image: comp2100/marker:latest51
+
+stages:
+  - test
+
+main:
+  tags:
+    - comp2100
+  stage: test
+  allow_failure:
+    exit_codes: 3
+  script:
+   - bash /home/marker/marker.sh $CI_COMMIT_BRANCH $GITLAB_USER_LOGIN || exit $?
