@@ -1,6 +1,7 @@
 package sorteddata.avltree;
 
 import sorteddata.SortedData;
+//import sorteddata.SortedDataSubject;
 
 import java.util.*;
 
@@ -25,6 +26,9 @@ public class AVLTree<T> extends SortedData<T> {
 	public boolean insert(T element) {
 		if (root.contains(element)) return false;
 		root = root.insert(element);
+		//for (SortedDataSubject<T> listener : listeners) {
+		//	listener.onAdd(element);
+		//}
 		return true;
 	}
 
@@ -50,4 +54,17 @@ public class AVLTree<T> extends SortedData<T> {
 		return new AVLIterator<>(start, root, comparator, count, backwards);
 	}
 
+	//public AVLTreeSlice<T> slice(int size) {
+	//	AVLTreeSlice<T> slice = new AVLTreeSlice<>(this, comparator, size);
+	//	registerListener(slice);
+	//	return slice;
+	//}
+	//
+	//private final Set<SortedDataSubject<T>> listeners = new HashSet<>();
+	//public void registerListener(SortedDataSubject<T> subject) {
+	//	listeners.add(subject);
+	//}
+	//public void deregisterListener(SortedDataSubject<T> subject) {
+	//	listeners.remove(subject);
+	//}
 }
