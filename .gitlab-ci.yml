@@ -1,4 +1,4 @@
-image: comp2100/marker:latest-week-6-patch
+image: comp2100/marker:latest-week-6-patch-2
 
 stages:
   - test
