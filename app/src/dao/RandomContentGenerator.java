@@ -76,8 +76,9 @@ public class RandomContentGenerator {
 
 		String content = "Hello from %s".formatted(user.username());
 
-		Message message = new Message(UUID.randomUUID(), user.getUUID(), post.getUUID(), System.currentTimeMillis(),
-				content);
+		long timestamp =  System.currentTimeMillis() - random.nextLong(200000);
+
+		Message message = new Message(UUID.randomUUID(), user.getUUID(), post.getUUID(), timestamp, content);
 		post.messages.insert(message);
 	}
 }
