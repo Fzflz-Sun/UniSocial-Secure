@@ -102,4 +102,4 @@ Having done so, you should be able to open the project in the emulator and scrol
 
 Follow the above instructions and verify your program works as expected. Then, take a screenshot of your application in the emulator (like the above picture) and save it as `<your clone>/screenshots/task3.png`.
 
-[← Previous Task](task2-user-interface.md) | [Next Task →](task3-interactivity.md)
+[← Previous Task](task2-user-interface.md) | [Next Task →](task4-interactivity.md)
