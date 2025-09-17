@@ -39,6 +39,8 @@ Click through some of the source files to ensure that there are no package issue
 
 #### Your task
 
+**[Edited 18/09]** Open the file `build.gradle` at the root of the project and set each of `compileSdk`, `minSdk`, and `targetSdk` to 34 (by changing the number after the space). This allows us to use Java 17 functions, such as `String.formatted`.
+
 Once you've successfully created your Android studio project and copied all of the source code into it without syntax errors, you've finished this task.
 
 If you run into any issues, feel free to consult other students in your lab, talk to your tutors, or ask on the Ed forum.
