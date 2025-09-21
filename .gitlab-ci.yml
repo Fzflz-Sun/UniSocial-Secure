@@ -1,4 +1,4 @@
-image: comp2100/marker:latest97
+image: comp2100/marker:latest105
 
 stages:
   - test
