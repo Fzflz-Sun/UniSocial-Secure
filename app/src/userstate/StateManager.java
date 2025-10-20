@@ -1,6 +1,8 @@
 package userstate;
 
+import dao.UserDAO;
 import dao.model.Post;
+import dao.model.User;
 
 public class StateManager {
 	private static UserState state = new GuestState();
@@ -11,9 +13,11 @@ public class StateManager {
 
 	public static boolean login(String username, String password) {
 		// TODO: Complete this method in accordance with the State design pattern
-		// For this task, you may modify the other classes and interfaces within
-		//  the userstate package by adding methods, including public ones
-		return false;
+		if(UserDAO.getInstance().login(username, password) instanceof User){
+			return true;
+		}else {
+			return false;
+		}
 	}
 
 	public static boolean register(String username, String password) {

@@ -1,23 +1,29 @@
 package dao;
 
 import dao.model.User;
+import sorteddata.SortedData;
+import sorteddata.sortedarraylist.SortedArrayListIterator;
 
 import java.util.Iterator;
+import java.util.Random;
 import java.util.UUID;
 
 public class UserDAO extends DAO<User> {
 	// TODO: apply the Singleton design pattern to this class.
 	// You may modify the existing constructor, add new constructors,
 	// and add new helper method and private fields.
+
+	private static UserDAO instance;
 	/**
 	 * Generates a UserDAO. We enforce uniqueness in usernames (but not in passwords),
 	 * and further two usernames are considered identical if they are equal, ignoring case
 	 */
-	public UserDAO() {
+	private UserDAO() {
 		super((o1, o2) -> o1.username().compareToIgnoreCase(o2.username()));
 	}
 	public static UserDAO getInstance() {
-		return null;
+		if(instance==null) instance= new UserDAO();
+		return instance;
 	}
 
 	/**
@@ -29,7 +35,16 @@ public class UserDAO extends DAO<User> {
 	 */
 	public User login(String username, String password) {
 		// TODO: Complete this method, interfacing with the DAO pattern, to the specification in the javadoc
-		return null;
+		if(super.get(new User(username))==null){
+			return null;
+		}else{
+			User user = super.get(new User(username));
+			if(user.password().equals(password)){
+				return user;
+			}else {
+				return null;
+			}
+		}
 	}
 
 	/**
@@ -44,7 +59,33 @@ public class UserDAO extends DAO<User> {
 	 */
 	public User register(String username, String password) {
 		// TODO: Complete this method, interfacing with the DAO pattern, to the specification in the javadoc
-		return null;
+
+		if(username.length()<4 ||username.length()>20){
+			return null;
+		}
+
+
+
+		if(password.length()<4){
+			return null;
+		}
+
+		if(super.get(new User(username))!=null){
+			return null;
+		}
+
+		for(int i =0; i<username.length(); i++){
+			Character c = username.charAt(i);
+			if(!Character.isLetterOrDigit(c)){
+				return null;
+			}
+		}
+
+		User user = new User(UUID.randomUUID(), null, username, password);
+
+		super.data.insert(user);
+
+		return user;
 	}
 
 	/**

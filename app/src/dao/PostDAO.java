@@ -43,7 +43,38 @@ public class PostDAO extends DAO<Post> {
 	 */
 	public Iterator<Message> getAllMessages() {
 		Iterator<Message> result = null;
-		// TODO: Complete this method using the Iterator design pattern
+		result = new Iterator<>() {
+			private final Iterator<Post> postIterator = getAll();
+			private Iterator<Message> currentPost = null;
+			private Message next = null;
+			{
+				goNext();
+			}
+
+			private void goNext() {
+				while (currentPost == null || !currentPost.hasNext()) {
+					if (postIterator.hasNext())
+						currentPost = postIterator.next().messages.getAll();
+					else {
+						next = null;
+						return;
+					}
+				}
+				next = currentPost.next();
+			}
+
+			@Override
+			public boolean hasNext() {
+				return next != null;
+			}
+
+			@Override
+			public Message next() {
+				Message thisOne = next;
+				goNext();
+				return thisOne;
+			}
+		};
 		return result;
 	}
 }
