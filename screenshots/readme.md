@@ -1,1 +1,0 @@
-Place your screenshots for tasks 2, 3, and 4 into this folder, named `task2.png`, `task3.png`, and `task4.png` respectively.
