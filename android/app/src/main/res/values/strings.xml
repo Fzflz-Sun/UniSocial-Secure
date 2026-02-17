@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">COMP2100 Miniproject</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="Post_title">%s</string>
+    <string name="Back1">Back</string>
+    <string name="Post_author">%s</string>
+    <string name="Message_content">Message Content</string>
+    <string name="Author">author</string>
+    <string name="TimeStamp">TimeStamp</string>
+    <string name="PostMain">Posts</string>
+    <string name="PostTopic">Topic</string>
+    <string name="Poster">Poster</string>
+</resources>
